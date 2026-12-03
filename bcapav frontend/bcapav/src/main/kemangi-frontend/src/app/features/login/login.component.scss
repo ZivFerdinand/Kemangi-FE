@@ -1,60 +1,70 @@
-.btn-login{
-    background-color: #0060AF !important;
-    width: 100%;
-}
-.login-bg{
-    background-color: #F0F9FF;
-    background-image: url('../../../../public/assets/img/pavo-login-bg.png');
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+.login-bg {
+    background-color: #F9E7E0;
     width: 100vw;
     height: 100vh;
-}
-.mb-0, .ml-0{
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-}
-h1{
-    color: #144E83;
-}
-::placeholder {
-    color: grey;
-}
-input{
-    border: 1px solid #C2C2C2;
-}
-input:focus{
-    outline: none;
-    box-shadow: none;
-    border: 1px solid #C2C2C2;
-}
-.btn-show-pass{
-    top: 30px !important;
-    right: 15px !important;
+    display: flex;
+    flex-direction: row;
 }
 
+.left-area {
+    background-color: #97543B;
+    width: 25%;
+    height: 100%;
 
-.left-side{
-    padding-right: 10%;
-}
-@media screen and (max-width:763px) {
-    .left-side{
-        padding-left: 10%;
-    }
-    .right-side{
-        display: none !important;
-    }
-}
+    border-radius: 0 10px 10px 0;
 
-
-.mt-6{
-    margin-top: 6rem !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.bg-danger{
-    background-color: #FFE1E8 !important;
-    border: 2px solid red;
-    color: red !important;
+.left-area>img {
+    width: 35%;
+    // height: 20%;
+    display: flex;
+}
+
+.right-area {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 75%;
+    height: 100%;
+}
+
+.login-form {
+    width: 40%;
+    height: fit-content;
+}
+
+.input-label {
+    width: 100%;
+    align-items: start;
+
+    font-size: 11px;
+    // font-weight: bold;
+    color: #97543B;
+
+    margin-top: 10px;
+}
+
+.btn-primary {
+    width: 100%;
+}
+
+.label-error {
+    color: red;
+    font-size: 14px;
     font-weight: bold;
+
+    margin-top: 10px;
+    text-align: center;
+    width: 100%;
+
+    border: 1px solid rgb(197, 64, 64);
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
 }

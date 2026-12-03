@@ -8,11 +8,12 @@
   justify-content: center;
   align-items: flex-start;
 }
-.breadcrumb-item + .breadcrumb-item::before {
+
+.breadcrumb-item+.breadcrumb-item::before {
   display: flex;
   align-items: center;
 
-  content: url("../../../../../public/assets/img/ic-arrow-breadcrumb.svg") !important;
+  // content: url("../../../../../public/assets/img/ic-arrow-breadcrumb.svg") !important;
 }
 
 .breadcrumb a {
