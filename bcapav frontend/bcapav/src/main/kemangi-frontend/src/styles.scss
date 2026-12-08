@@ -15,10 +15,7 @@ body {
 }
 
 .form-control:focus {
-  /* custom color and thickness */
-  box-shadow: #97543B;
-  // box-shadow: none;
-  // outline: none;
+  box-shadow: 0px 0px 5px #694939 !important;
 }
 
 

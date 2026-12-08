@@ -4,6 +4,7 @@ import { ApiService } from '../../../services/api.service';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
 import { SharedDataService } from '../../../services/shared-data.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 
 declare var $: any;
 
@@ -29,6 +30,7 @@ export class BottomBarComponent implements OnInit {
 
   constructor(
     private readonly router: Router,
+    private readonly ngxLoader: NgxUiLoaderService
   ) { }
 
   ngOnInit() {
@@ -55,6 +57,7 @@ export class BottomBarComponent implements OnInit {
 
 
   async logout() {
+    this.ngxLoader.start()
     // await this.authService.logout();
 
     this.router.navigate(['/login']).then(() => {
