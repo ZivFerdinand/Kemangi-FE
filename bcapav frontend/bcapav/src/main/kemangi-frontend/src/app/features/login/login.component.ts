@@ -24,7 +24,6 @@ export class LoginComponent implements OnInit {
   loginForm: FormGroup;
   isSubmitted = false;
   error = '';
-  show = false;
 
   constructor(
     private readonly formBuilder: FormBuilder,
@@ -59,11 +58,25 @@ export class LoginComponent implements OnInit {
     return this.loginForm.controls;
   }
 
+  navigateToHome() {
+    this.error = '';
+
+    this.ngxLoader.start();
+    if (this.loginForm.invalid) {
+      this.error = 'Username/Password Format Invalid!';
+      this.ngxLoader.stop();
+      return;
+    }
+
+    this.ngxLoader.stop();
+    this.router.navigate(['/home']);
+    return;
+  }
   login() {
     this.isSubmitted = true;
 
     if (this.loginForm.invalid) {
-      this.error = 'Username or Password Invalid';
+      this.error = 'Username/Password Invalid';
       return;
     }
 
@@ -89,7 +102,7 @@ export class LoginComponent implements OnInit {
                   },
                   (error: any) => {
                     this.ngxLoader.stop();
-                    
+
                   },
                   () => {
                     this.ngxLoader.stop();
@@ -102,7 +115,7 @@ export class LoginComponent implements OnInit {
             this.ngxLoader.stop();
             if (error.status === 401) {
               this.error = 'Username or Password Invalid';
-              setTimeout(() => {}, 500);
+              setTimeout(() => { }, 500);
             } else {
             }
           }
@@ -110,7 +123,4 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  password() {
-    this.show = !this.show;
-  }
 }

@@ -31,8 +31,11 @@ export const appConfig: ApplicationConfig = {
 
     importProvidersFrom(
       NgxUiLoaderModule.forRoot({
-        fgsColor: 'rgba(255,255,255,0)',
         bgsPosition: POSITION.bottomCenter,
+        bgsColor: '#97543B',
+        fgsColor: '#97543B',
+        pbColor: '#97543B',
+        pbThickness: 3
       }),
     ),
     provideToastr({

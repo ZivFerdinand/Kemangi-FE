@@ -1,11 +1,13 @@
 <div class="app-container">
-  <app-header [isSidebarCollapsed]="isSidebarCollapsed"></app-header>
+  <app-header [currentPage]="currentPage"></app-header>
 
   <div class="app-main">
-    <app-sidebar [listMenu]="profileUser.menuCode" [(isCollapsed)]="isSidebarCollapsed"></app-sidebar>
-    <div class="app-main__outer" [class.collapsed]="isSidebarCollapsed">
-      <router-outlet></router-outlet>
-      <!-- <app-footer></app-footer> -->
-    </div>
+    <!-- <app-sidebar [listMenu]="profileUser.menuCode" [(isCollapsed)]="isSidebarCollapsed"></app-sidebar> -->
+
+    <app-bottom-bar (currentPageChange)="onCurrentPageChange($event)"></app-bottom-bar>
+    <!-- <div class="app-main__outer" [class.collapsed]="isSidebarCollapsed"> -->
+    <router-outlet></router-outlet>
+    <!-- <app-footer></app-footer> -->
+    <!-- </div> -->
   </div>
 </div>

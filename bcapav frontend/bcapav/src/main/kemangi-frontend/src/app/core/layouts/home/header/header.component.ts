@@ -1,18 +1,23 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { CommonModule, DatePipe, registerLocaleData } from '@angular/common';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 
 import { Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
 import { User } from '../../../models/user';
+import localeId from '@angular/common/locales/id';
+registerLocaleData(localeId);
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
-  imports: [CommonModule],
+  imports: [CommonModule, DatePipe],
   standalone: true,
 })
 export class HeaderComponent implements OnInit {
+  @Input() currentPage = 'Dashboard';
+  currentTime = new Date();
+
   isDropdownOpen = false;
   fullName: string | undefined = '';
   roleName: string | undefined = '';
@@ -36,7 +41,17 @@ export class HeaderComponent implements OnInit {
       this.fullName = parsedUser?.fullName;
       this.roleName = parsedUser?.roleName;
     }
+    setInterval(() => this.currentTime = new Date(), 60_000);
+
   }
+
+  // ngOnChanges(changes: SimpleChanges): void {
+  //   if (changes['currentPage']) {
+  //     console.log('currentPage changed:', changes['currentPage'].currentValue);
+  //   }
+  // }
+
+
   toggleDropdown() {
     this.isDropdownOpen = !this.isDropdownOpen;
   }

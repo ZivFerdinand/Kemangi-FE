@@ -1,3 +1,62 @@
+.header-bar {
+  background-color: #97543B;
+
+  display: flex;
+  flex-direction: row;
+
+  height: 40px;
+  width: 100vw;
+
+  justify-content: space-between;
+  align-items: center;
+
+  border: none;
+  padding: 5px 20px 5px 20px;
+
+  position: fixed;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: white;
+
+  filter: drop-shadow(rgb(168, 168, 168) 0rem 5px 5px);
+}
+
+.left-area,
+.mid-area,
+.right-area {
+  display: flex;
+  flex-direction: row;
+  width: 30%;
+  height: 100%;
+  text-align: center;
+  align-items: center;
+}
+
+.left-area {
+  justify-content: start;
+}
+
+.left-area img {
+  width: 20px;
+  height: 20px;
+}
+
+.left-area div {
+  margin-left: 5px;
+}
+
+.mid-area {
+  justify-content: center;
+  font-weight: bold;
+}
+
+.right-area {
+  justify-content: end;
+}
+
+
 .app-header {
   position: absolute;
   top: 30px;

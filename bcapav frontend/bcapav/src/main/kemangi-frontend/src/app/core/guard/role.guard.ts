@@ -15,7 +15,7 @@ export class RoleGuard implements CanActivate {
   constructor(
     private readonly router: Router,
     private readonly authService: AuthService
-  ) {}
+  ) { }
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
     const currentUser = this.authService.currentUserValue;

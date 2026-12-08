@@ -1,0 +1,64 @@
+import { Component, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { ApiService } from '../../../services/api.service';
+import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../services/auth.service';
+import { SharedDataService } from '../../../services/shared-data.service';
+
+declare var $: any;
+
+@Component({
+  selector: 'app-bottom-bar',
+  templateUrl: './bottom-bar.component.html',
+  styleUrls: ['./bottom-bar.component.scss'],
+  imports: [CommonModule, RouterModule],
+})
+export class BottomBarComponent implements OnInit {
+  // @Input() listMenu: string[] = [];
+  activeRoute: any;
+  str: any;
+
+  activePage: string = 'Dashboard';
+  @Output() currentPageChange = new EventEmitter<string>();
+
+
+  iconClick(menuName: string) {
+    this.activePage = menuName
+    this.currentPageChange.emit(menuName);
+  }
+
+  constructor(
+    private readonly router: Router,
+  ) { }
+
+  ngOnInit() {
+    setTimeout(() => {
+      $('#metismenu').metisMenu();
+    }, 10);
+
+    setTimeout(() => {
+      let str = window.location.href;
+      this.str = str.slice(str.lastIndexOf('#') + 1);
+
+      let questionMarkIndex = this.str.indexOf('?');
+      if (questionMarkIndex !== -1)
+        this.str = this.str.substring(0, questionMarkIndex);
+
+      console.log('Current Path', str)
+    }, 5);
+  }
+
+  // checkMenu = (code: any) => {
+  //   return this.listMenu.indexOf(code) !== -1;
+  // };
+
+
+
+  async logout() {
+    // await this.authService.logout();
+
+    this.router.navigate(['/login']).then(() => {
+      window.location.reload();
+    });
+  }
+}

@@ -5,7 +5,7 @@
     <div class="right-area">
 
         <img src="/assets/img/Kemangi.svg" alt="">
-        <form action="" class="login-form flex flex-column">
+        <form [formGroup]="loginForm" (ngSubmit)="navigateToHome()" class="login-form flex flex-column">
             <label class="input-label" for="username">
                 Username
             </label>
@@ -16,16 +16,19 @@
                 Password
             </label>
             <input type="password" class="form-control" placeholder="Input Password" id="password"
-                formControlName="username">
+                formControlName="password">
 
             <div class="form-group text-center mt-3 d-flex">
-                <button class="btn btn-primary btn-login">Login</button>
+                <button type="submit" class="btn btn-primary btn-login">Login</button>
             </div>
 
 
-            <label for="" class="label-error">
-                Username/Password Invalid!
+            @if(error != null)
+            {
+            <label for="" [class.label-error]="error">
+                {{ error }}
             </label>
+            }
         </form>
     </div>
 </div>

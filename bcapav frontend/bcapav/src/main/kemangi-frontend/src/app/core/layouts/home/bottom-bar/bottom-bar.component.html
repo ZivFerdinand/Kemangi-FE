@@ -1,3 +1,30 @@
+<div class="bottom-bar">
+  <div class="bar-item" [attr.title]="'Dashboard'" (click)="iconClick('Dashboard')">
+    <img src="assets/img/ic-home.svg" alt="" />
+    <div [class.is-active]="activePage === 'Dashboard'">
+    </div>
+  </div>
+
+  <div class="bar-item" [attr.title]="'Report'" (click)="iconClick('Report')">
+    <img src="assets/img/ic-rep.svg" alt="" />
+    <div [class.is-active]="activePage === 'Report'">
+    </div>
+  </div>
+
+  <div class="bar-item" [attr.title]="'Menu'" (click)="iconClick('Menu')">
+    <img src="assets/img/ic-menu.svg" alt="" />
+    <div [class.is-active]="activePage === 'Menu'">
+    </div>
+  </div>
+
+  <div class="bar-item" [attr.title]="'Logout'">
+    <img src="assets/img/ic-logout.svg" alt="" />
+    <div>
+    </div>
+  </div>
+</div>
+
+
 <!-- <div [class.collapsed]="isCollapsed">
   <div class="sidebar">
     <nav class="nav flex-column">

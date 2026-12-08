@@ -10,7 +10,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { SharedDataService } from '../../services/shared-data.service';
 
 import { HeaderComponent } from './header/header.component';
-import { SidebarComponent } from './sidebar/sidebar.component';
+import { BottomBarComponent } from './bottom-bar/bottom-bar.component';
 
 @Component({
   selector: 'app-home',
@@ -20,7 +20,7 @@ import { SidebarComponent } from './sidebar/sidebar.component';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    SidebarComponent,
+    BottomBarComponent,
     RouterOutlet,
     HeaderComponent,
   ],
@@ -36,6 +36,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   private lastActivityTime = Date.now();
   isSidebarCollapsed = true;
 
+  currentPage = 'Dashboard';
+
+  onCurrentPageChange(page: string): void {
+    this.currentPage = page;
+  }
+
   constructor(
     private readonly router: Router,
     private readonly apiService: ApiService,
@@ -43,7 +49,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     private readonly toast: ToastService,
     private readonly authService: AuthService,
     private sharedData: SharedDataService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     window.addEventListener('keydown', this.resetIdleTimer);
@@ -52,34 +58,34 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     this.startIdleCheck();
 
-    if (localStorage.getItem(btoa('currentUser'))) {
-      this.ngxLoader.start();
-      this.apiService.getUserLogin().subscribe(
-        (res: any) => {
-          const data = res['data'];
-          localStorage.setItem(btoa('profileUser'), btoa(JSON.stringify(data)));
-          this.profileUser = data;
-          this.sharedData.menus.set(data?.menuCode);
-          this.sharedData.fullName.set(data?.fullName);
-          this.sharedData.roleName.set(data?.roleName);
-        },
-        (error: any) => {
-          this.ngxLoader.stop();
-          if (error.type === 'error') {
-            setTimeout(() => {
-              this.toast.error('No Network Connection to Server');
-            }, 100);
-          } else {
-            setTimeout(() => {
-              this.toast.error('Internal Server Error');
-            }, 100);
-          }
-        },
-        () => {
-          this.ngxLoader.stop();
-        },
-      );
-    }
+    // if (localStorage.getItem(btoa('currentUser'))) {
+    //   this.ngxLoader.start();
+    //   this.apiService.getUserLogin().subscribe(
+    //     (res: any) => {
+    //       const data = res['data'];
+    //       localStorage.setItem(btoa('profileUser'), btoa(JSON.stringify(data)));
+    //       this.profileUser = data;
+    //       this.sharedData.menus.set(data?.menuCode);
+    //       this.sharedData.fullName.set(data?.fullName);
+    //       this.sharedData.roleName.set(data?.roleName);
+    //     },
+    //     (error: any) => {
+    //       this.ngxLoader.stop();
+    //       if (error.type === 'error') {
+    //         setTimeout(() => {
+    //           this.toast.error('No Network Connection to Server');
+    //         }, 100);
+    //       } else {
+    //         setTimeout(() => {
+    //           this.toast.error('Internal Server Error');
+    //         }, 100);
+    //       }
+    //     },
+    //     () => {
+    //       this.ngxLoader.stop();
+    //     },
+    //   );
+    // }
     if (this.router.url === '/home') {
       if (this.profileUser) {
         this.router.navigate(['home/dashboard']);

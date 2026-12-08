@@ -18,7 +18,7 @@ export class AuthGuard implements CanActivate {
     private readonly router: Router,
     private readonly authService: AuthService,
     private readonly modalService: NgbModal,
-  ) {}
+  ) { }
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
     const currentUser = this.authService.currentUserValue;
