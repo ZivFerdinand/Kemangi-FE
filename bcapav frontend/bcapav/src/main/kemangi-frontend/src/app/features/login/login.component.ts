@@ -63,7 +63,7 @@ export class LoginComponent implements OnInit {
 
     this.ngxLoader.start();
     if (this.loginForm.invalid) {
-      this.error = 'Username/Password Format Invalid!';
+      this.error = 'Username/Password Invalid!';
       this.ngxLoader.stop();
       return;
     }

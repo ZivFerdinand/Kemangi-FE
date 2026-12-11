@@ -1,0 +1,41 @@
+.left-area,
+.right-area {
+    width: 50%;
+
+    display: flex;
+}
+
+.left-area {
+    height: 100%;
+}
+
+.right-area {
+    background-color: #97543B;
+    height: calc(100% - 100px);
+
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-new-order {
+    background-color: #B46D52;
+    width: 120px;
+    height: 120px;
+}
+
+.btn-new-order>img {
+    width: 70px;
+    height: 70px;
+}
+
+.btn-new-order>div {
+    margin-top: 10px;
+    font-size: 14px;
+    color: white;
+}
+
+.table-scroll {
+    width: 100%;
+    padding: 15px;
+    // overflow-x: scroll;
+}

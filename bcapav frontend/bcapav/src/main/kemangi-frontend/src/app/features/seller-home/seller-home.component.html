@@ -1,0 +1,28 @@
+<div class="app-main__inner flex-row">
+  <div class="left-area">
+
+  </div>
+  <div class="right-area">
+    @if(clickedNewOrder) {
+    <button class="btn btn-new-order" (click)="true">
+      <img src="assets/img/ic-order.svg" alt="">
+      <div>Order Baru</div>
+    </button>
+    }
+
+    <div class="table-scroll">
+      <app-table [columns]="newOrderDetailColumn" [data]="[
+        {
+          'no': 12,
+          'item': 11,
+          'qty': 2,
+          'price': 'Rp 22.000',
+          'total': 'Rp 44.000',
+          'action': 'none'
+        }
+       ]">
+
+      </app-table>
+    </div>
+  </div>
+</div>
