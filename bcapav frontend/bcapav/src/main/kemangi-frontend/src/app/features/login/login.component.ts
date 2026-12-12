@@ -13,6 +13,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ToastrService } from 'ngx-toastr';
 import { ApiService } from '../../core/services/api.service';
+import { LoginService } from './loginService';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -25,16 +26,18 @@ export class LoginComponent implements OnInit {
   isSubmitted = false;
   error = '';
 
+  defaultErrorMessage = 'Username/Password Salah!';
+
   constructor(
     private readonly formBuilder: FormBuilder,
     private readonly router: Router,
-    private readonly service: AuthService,
+    private readonly service: LoginService,
     private readonly ngxLoader: NgxUiLoaderService,
     private readonly toastr: ToastrService,
     private readonly apiService: ApiService
   ) {
     this.loginForm = this.formBuilder.group({
-      username: ['', Validators.required],
+      userId: ['', Validators.required],
       password: ['', Validators.required],
     });
   }
@@ -63,25 +66,13 @@ export class LoginComponent implements OnInit {
 
     this.ngxLoader.start();
     if (this.loginForm.invalid) {
-      this.error = 'Username/Password Invalid!';
+      this.error = 'Username/Password Kosong!';
       this.ngxLoader.stop();
       return;
     }
 
-    this.ngxLoader.stop();
-    this.router.navigate(['/home']);
-    return;
-  }
-  login() {
-    this.isSubmitted = true;
-
-    if (this.loginForm.invalid) {
-      this.error = 'Username/Password Invalid';
-      return;
-    }
-
     const data = this.loginForm.value;
-    if (data.username && data.password) {
+    if (data.userId && data.password) {
       this.ngxLoader.start();
       this.service
         .obtainAccessToken(data)
@@ -89,38 +80,24 @@ export class LoginComponent implements OnInit {
         .subscribe(
           (response: any) => {
             this.ngxLoader.stop();
-            if (response.access_token) {
-              if (localStorage.getItem(btoa('currentUser'))) {
-                this.ngxLoader.start();
-                this.apiService.getUserLogin().subscribe(
-                  (res: any) => {
-                    localStorage.setItem(
-                      btoa('profileUser'),
-                      btoa(JSON.stringify(res['data']))
-                    );
-                    this.router.navigate(['/home']);
-                  },
-                  (error: any) => {
-                    this.ngxLoader.stop();
 
-                  },
-                  () => {
-                    this.ngxLoader.stop();
-                  }
-                );
-              }
+            if (response.accessToken) {
+              localStorage.setItem(
+                btoa('UserInfo'),
+                btoa(JSON.stringify(response))
+              );
             }
           },
           (error) => {
             this.ngxLoader.stop();
             if (error.status === 401) {
-              this.error = 'Username or Password Invalid';
+              this.error = this.defaultErrorMessage;
               setTimeout(() => { }, 500);
             } else {
             }
           }
         );
     }
+    return;
   }
-
 }

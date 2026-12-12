@@ -6,11 +6,11 @@
 
         <img src="/assets/img/Kemangi.svg" alt="">
         <form [formGroup]="loginForm" (ngSubmit)="navigateToHome()" class="login-form flex flex-column">
-            <label class="input-label" for="username">
-                Username
+            <label class="input-label" for="userId">
+                User ID
             </label>
-            <input type="text" class="form-control" placeholder="Input User ID" id="username"
-                formControlName="username">
+            <input type="text" class="form-control" placeholder="Input User ID" id="userId"
+                formControlName="userId">
 
             <label class="input-label" for="password">
                 Password
