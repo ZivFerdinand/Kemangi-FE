@@ -3,6 +3,8 @@ export class User {
   tokenType: string = '';
 
   userId: string = '';
+  userName: string = '';
+  role: string = '';
   password: string = '';
 
   username: string = '';

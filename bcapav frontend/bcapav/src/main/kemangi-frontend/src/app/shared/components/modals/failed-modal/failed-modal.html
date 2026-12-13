@@ -1,15 +1,15 @@
 <div id="failedModal">
   <div class="modal-header">
     <div class="content">
+      <h5 class="title">{{ title || 'Error'}}</h5>
       <button
         type="button"
         class="btn-modal-close"
         aria-label="Close"
         (click)="onOkClicked()"
       >
-        <img src="/assets/img/ic-times-rounded-red.svg" alt="close" />
+        <img src="/assets/img/ic-close.svg" alt="close" />
       </button>
-      <h5 class="title">{{ title || 'Error'}}</h5>
     </div>
   </div>
   <div class="modal-body">

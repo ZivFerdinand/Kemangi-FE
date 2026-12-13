@@ -32,14 +32,13 @@
 #failedModal .modal-header .content {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   border-bottom: 1px solid #c2c2c2;
   padding: 0 0 8px 0;
   width: 100%;
 }
 
 #failedModal .modal-header .content .title {
-  margin: 0 0 0 8px;
   font-weight: 700;
   font-size: 20px;
   line-height: 28px;
@@ -74,12 +73,12 @@
 }
 
 .btn-confirm-yes {
-  background-color: #005caa;
+  background-color: #97543B;
   color: #ffffff;
 }
 
 .btn-confirm-yes:hover {
-  background-color: #005298;
+  background-color: #6e3a27;
   color: #ffffff;
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
 }

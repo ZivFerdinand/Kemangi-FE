@@ -20,6 +20,9 @@ export class HeaderComponent implements OnInit {
 
   menuLogoSrc: any;
 
+  userName: string = '';
+  role: string = '';
+
   constructor(
     private readonly service: AuthService,
     private readonly router: Router
@@ -27,6 +30,23 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
     setInterval(() => this.currentTime = new Date(), 60_000);
 
+    let parsedUser: User | null = null;
+    const encodedUser = localStorage.getItem(btoa('UserInfo'));
+    if (encodedUser) {
+      try {
+        parsedUser = JSON.parse(atob(encodedUser));
+      } catch (e) {
+        parsedUser = null;
+      }
+    }
+
+    if (parsedUser) {
+      this.userName = parsedUser.userName;
+      this.role = parsedUser.role;
+    }
+    else {
+      this.router.navigate(['/login']);
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {

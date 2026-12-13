@@ -21,46 +21,28 @@ export class AuthGuard implements CanActivate {
   ) { }
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-    const currentUser = this.authService.currentUserValue;
-    let profileUser: User | null = null;
-
-    if (localStorage.getItem(btoa('profileUser'))) {
-      const localStorageItem = localStorage.getItem(btoa('profileUser'));
-      if (localStorageItem) {
-        try {
-          profileUser = JSON.parse(atob(localStorageItem));
-        } catch (e) {
-          profileUser = null;
-        }
+    let parsedUser: User | null = null;
+    const encodedUser = localStorage.getItem(btoa('UserInfo'));
+    if (encodedUser) {
+      try {
+        parsedUser = JSON.parse(atob(encodedUser));
+      } catch (e) {
+        parsedUser = null;
       }
     }
 
-    if (currentUser) {
-      if (profileUser) {
-        const routeMenuCode = route.data['menuCode'];
-        let menuCodes: string[] = [];
-
-        if (Array.isArray(routeMenuCode)) {
-          menuCodes = routeMenuCode;
-        } else if (typeof routeMenuCode === 'string') {
-          menuCodes = [routeMenuCode];
-        }
-        const hasAccess = menuCodes.some((code) =>
-          profileUser.menuCode.includes(code),
-        );
-
-        if (route.data['menuCode'] && !hasAccess) {
-          this.router.navigate(['home/dashboard']);
-          const modalRef = this.modalService.open(FailedModal, {
-            scrollable: true,
-            windowClass: 'modal-holder',
-            centered: true,
-          });
-          modalRef.componentInstance.errorCode = 403;
-          modalRef.componentInstance.title = 'Sorry';
-          modalRef.componentInstance.message = 'Access is denied';
-          return false;
-        }
+    if (parsedUser) {
+      if (route.data['menuCode'] != parsedUser.role) {
+        this.router.navigate(['home/dashboard']);
+        const modalRef = this.modalService.open(FailedModal, {
+          scrollable: true,
+          windowClass: 'modal-holder',
+          centered: true,
+        });
+        modalRef.componentInstance.errorCode = 403;
+        modalRef.componentInstance.title = 'Sorry';
+        modalRef.componentInstance.message = 'Access is denied';
+        return false;
       }
       return true;
     }

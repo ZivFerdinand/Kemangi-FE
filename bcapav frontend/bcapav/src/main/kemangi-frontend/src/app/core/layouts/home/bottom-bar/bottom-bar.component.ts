@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
 import { SharedDataService } from '../../../services/shared-data.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { User } from '../../../models/user';
 
 declare var $: any;
 
@@ -15,10 +16,10 @@ declare var $: any;
   imports: [CommonModule, RouterModule],
 })
 export class BottomBarComponent implements OnInit {
-  // @Input() listMenu: string[] = [];
   activeRoute: any;
   str: any;
 
+  role: string = '';
   activePage: string = 'Dashboard';
   @Output() currentPageChange = new EventEmitter<string>();
 
@@ -26,6 +27,22 @@ export class BottomBarComponent implements OnInit {
   iconClick(menuName: string) {
     this.activePage = menuName
     this.currentPageChange.emit(menuName);
+
+    if (this.role === 'ADMIN')
+    {
+      if (menuName === 'Dashboard')
+      {
+        this.router.navigate(['home/admin/dashboard'])
+      }
+    }
+
+    if (this.role === 'SELLER')
+    {
+      if (menuName === 'Dashboard')
+      {
+        this.router.navigate(['home/seller/dashboard']);
+      }
+    }
   }
 
   constructor(
@@ -48,18 +65,30 @@ export class BottomBarComponent implements OnInit {
 
       console.log('Current Path', str)
     }, 5);
+
+    let parsedUser: User | null = null;
+    const encodedUser = localStorage.getItem(btoa('UserInfo'));
+    if (encodedUser) {
+      try {
+        parsedUser = JSON.parse(atob(encodedUser));
+      } catch (e) {
+        parsedUser = null;
+      }
+    }
+
+    if (parsedUser) {
+      this.role = parsedUser.role;
+    }
+    else {
+      this.router.navigate(['/login']);
+    }
   }
-
-  // checkMenu = (code: any) => {
-  //   return this.listMenu.indexOf(code) !== -1;
-  // };
-
-
 
   async logout() {
     this.ngxLoader.start()
     // await this.authService.logout();
 
+    localStorage.removeItem(btoa("UserInfo"));
     this.router.navigate(['/login']).then(() => {
       window.location.reload();
     });

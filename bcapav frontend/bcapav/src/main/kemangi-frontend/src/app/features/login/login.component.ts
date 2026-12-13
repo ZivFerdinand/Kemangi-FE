@@ -43,7 +43,7 @@ export class LoginComponent implements OnInit {
   }
   ngOnInit(): void {
     let parsedUser: User | null = null;
-    const encodedUser = localStorage.getItem(btoa('currentUser'));
+    const encodedUser = localStorage.getItem(btoa('UserInfo'));
     if (encodedUser) {
       try {
         parsedUser = JSON.parse(atob(encodedUser));
@@ -86,6 +86,13 @@ export class LoginComponent implements OnInit {
                 btoa('UserInfo'),
                 btoa(JSON.stringify(response))
               );
+
+              const role = response.role;
+              
+              if(role === 'SELLER')
+                this.router.navigate(['/home/seller/dashboard']);
+              if (role === 'ADMIN')
+                this.router.navigate(['/home/admin/dashboard']);
             }
           },
           (error) => {
@@ -94,6 +101,7 @@ export class LoginComponent implements OnInit {
               this.error = this.defaultErrorMessage;
               setTimeout(() => { }, 500);
             } else {
+
             }
           }
         );
