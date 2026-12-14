@@ -28,18 +28,14 @@ export class BottomBarComponent implements OnInit {
     this.activePage = menuName
     this.currentPageChange.emit(menuName);
 
-    if (this.role === 'ADMIN')
-    {
-      if (menuName === 'Dashboard')
-      {
+    if (this.role === 'ADMIN') {
+      if (menuName === 'Dashboard') {
         this.router.navigate(['home/admin/dashboard'])
       }
     }
 
-    if (this.role === 'SELLER')
-    {
-      if (menuName === 'Dashboard')
-      {
+    if (this.role === 'SELLER') {
+      if (menuName === 'Dashboard') {
         this.router.navigate(['home/seller/dashboard']);
       }
     }
@@ -78,9 +74,6 @@ export class BottomBarComponent implements OnInit {
 
     if (parsedUser) {
       this.role = parsedUser.role;
-    }
-    else {
-      this.router.navigate(['/login']);
     }
   }
 

@@ -24,8 +24,6 @@ export class HeaderComponent implements OnInit {
   role: string = '';
 
   constructor(
-    private readonly service: AuthService,
-    private readonly router: Router
   ) { }
   ngOnInit(): void {
     setInterval(() => this.currentTime = new Date(), 60_000);
@@ -43,9 +41,6 @@ export class HeaderComponent implements OnInit {
     if (parsedUser) {
       this.userName = parsedUser.userName;
       this.role = parsedUser.role;
-    }
-    else {
-      this.router.navigate(['/login']);
     }
   }
 

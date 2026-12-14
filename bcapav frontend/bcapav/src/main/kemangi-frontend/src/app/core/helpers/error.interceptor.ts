@@ -116,19 +116,19 @@ export const errorInterceptor: HttpInterceptorFn = (
                   if (service.currentUserValue) {
                     toastr.show(
                       `<div class="toast-custom toast-success">
-<div class="info">
-<div class="icon">
-<img src="./assets/img/ic-checked-rounded.svg" alt="success" />
-</div>
-<div class="description">
-All activity has been successfully recorded.
-Your session is expired.
-</div>
-</div>
-<button class="close-btn">
-<img src="./assets/img/ic-times.svg" alt="close" />
-</button>
-</div>`,
+                        <div class="info">
+                        <div class="icon">
+                        <img src="/assets/img/ic-checked-rounded.svg" alt="success" />
+                        </div>
+                        <div class="description">
+                        All activity has been successfully recorded.
+                        Your session is expired.
+                        </div>
+                        </div>
+                        <button class="close-btn">
+                        <img src="/assets/img/ic-times.svg" alt="close" />
+                        </button>
+                        </div>`,
                       "",
                       { enableHtml: true },
                     );
@@ -155,19 +155,19 @@ Your session is expired.
               if (service.currentUserValue) {
                 toastr.show(
                   `<div class="toast-custom toast-success">
-<div class="info">
-<div class="icon">
-<img src="./assets/img/ic-checked-rounded.svg" alt="success" />
-</div>
-<div class="description">
-All activity has been successfully recorded.
-Your session is expired.
-</div>
-</div>
-<button class="close-btn">
-<img src="./assets/img/ic-times.svg" alt="close" />
-</button>
-</div>`,
+                    <div class="info">
+                    <div class="icon">
+                    <img src="/assets/img/ic-checked-rounded.svg" alt="success" />
+                    </div>
+                    <div class="description">
+                    All activity has been successfully recorded.
+                    Your session is expired.
+                    </div>
+                    </div>
+                    <button class="close-btn">
+                    <img src="/assets/img/ic-times.svg" alt="close" />
+                    </button>
+                    </div>`,
                   "",
                   { enableHtml: true },
                 );
@@ -186,11 +186,11 @@ Your session is expired.
           }
         } else if (err.status === 400) {
 
-        /*
-         * ============================================================
-         * 400 BAD REQUEST
-         * ============================================================
-         */
+          /*
+           * ============================================================
+           * 400 BAD REQUEST
+           * ============================================================
+           */
           if (
             req.url !== `${base_URL}/workflow-sequence/check-wf-seq-name` &&
             !req.url.includes(`${base_URL}/workflow/`)
@@ -219,11 +219,11 @@ Your session is expired.
           }
         } else if (err.status === 403) {
 
-        /*
-         * ============================================================
-         * 403 FORBIDDEN
-         * ============================================================
-         */
+          /*
+           * ============================================================
+           * 403 FORBIDDEN
+           * ============================================================
+           */
           if (!req.url.includes(`${base_URL}/workflow/`)) {
             setTimeout(() => {
               const modalRef = modalService.open(FailedModal, {
@@ -239,29 +239,29 @@ Your session is expired.
           }
         } else if (err.status === 404) {
 
-        /*
-         * ============================================================
-         * 404 NOT FOUND
-         * ============================================================
-         */
+          /*
+           * ============================================================
+           * 404 NOT FOUND
+           * ============================================================
+           */
           if (!req.url.includes(`${base_URL}/workflow/`)) {
             setTimeout(() => {
               err.error.errorMessages?.forEach((element: any) => {
                 toastr.show(
                   `<div class="toast-custom toast-failed">
-<div class="info">
-<div class="icon">
-<img src="./assets/img/ic-times-rounded.svg" alt="error" />
-</div>
-<div class="description">
-${element.message}
-</div>
-</div>
+                    <div class="info">
+                    <div class="icon">
+                    <img src="/assets/img/ic-times-rounded.svg" alt="error" />
+                    </div>
+                    <div class="description">
+                    ${element.message}
+                    </div>
+                    </div>
 
-<button class="close-btn">
-<img src="./assets/img/ic-times.svg" alt="close" />
-</button>
-</div>`,
+                    <button class="close-btn">
+                    <img src="/assets/img/ic-times.svg" alt="close" />
+                    </button>
+                    </div>`,
                   "",
                   { enableHtml: true },
                 );
@@ -272,58 +272,58 @@ ${element.message}
           errorMessage = err;
         } else if (err.status === 0) {
 
-        /*
-         * ============================================================
-         * 0 NETWORK ERROR
-         * ============================================================
-         */
+          /*
+           * ============================================================
+           * 0 NETWORK ERROR
+           * ============================================================
+           */
           ngxLoader.stop();
 
           setTimeout(() => {
             toastr.show(
               `<div class="toast-custom toast-failed">
-<div class="info">
-<div class="icon">
-<img src="./assets/img/ic-times-rounded.svg" alt="error" />
-</div>
-<div class="description">
-No Network Connection to Server
-</div>
-</div>
+                <div class="info">
+                <div class="icon">
+                <img src="/assets/img/ic-times-rounded.svg" alt="error" />
+                </div>
+                <div class="description">
+                No Network Connection to Server
+                </div>
+                </div>
 
-<button class="close-btn">
-<img src="./assets/img/ic-times.svg" alt="close" />
-</button>
-</div>`,
+                <button class="close-btn">
+                <img src="/assets/img/ic-times.svg" alt="close" />
+                </button>
+                </div>`,
               "",
               { enableHtml: true },
             );
           }, 100);
         } else if (err.status === 500) {
 
-        /*
-         * ============================================================
-         * 500 INTERNAL SERVER ERROR
-         * ============================================================
-         */
+          /*
+           * ============================================================
+           * 500 INTERNAL SERVER ERROR
+           * ============================================================
+           */
           ngxLoader.stop();
 
           setTimeout(() => {
             toastr.show(
               `<div class="toast-custom toast-failed">
-<div class="info">
-<div class="icon">
-<img src="./assets/img/ic-times-rounded.svg" alt="error" />
-</div>
-<div class="description">
-Internal Server Error
-</div>
-</div>
+                <div class="info">
+                <div class="icon">
+                <img src="/assets/img/ic-times-rounded.svg" alt="error" />
+                </div>
+                <div class="description">
+                Internal Server Error
+                </div>
+                </div>
 
-<button class="close-btn">
-<img src="./assets/img/ic-times.svg" alt="close" />
-</button>
-</div>`,
+                <button class="close-btn">
+                <img src="/assets/img/ic-times.svg" alt="close" />
+                </button>
+                </div>`,
               "",
               { enableHtml: true },
             );

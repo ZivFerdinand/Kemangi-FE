@@ -33,13 +33,6 @@ export class AppComponent {
     private readonly toastr: ToastrService,
     private readonly modal: NgbModal,
   ) {
-    this.bnIdle.startWatching(1000).subscribe((res) => {
-      if (res) {
-        if (localStorage.getItem(btoa('currentUser'))) {
-          this.logout();
-        }
-      }
-    });
 
     if (localStorage.getItem('closeBrowser')) {
       if (sessionStorage.getItem('browserReload')) {
@@ -48,9 +41,6 @@ export class AppComponent {
       } else {
         const timeClose = localStorage.getItem('closeBrowser');
         const timeLogout = dayjs(timeClose).add(10, 'minute');
-        if (timeLogout <= dayjs()) {
-          this.logout();
-        }
         localStorage.removeItem('closeBrowser');
       }
     }
@@ -59,7 +49,7 @@ export class AppComponent {
       'storage',
       (event) => {
         if (event.storageArea == localStorage) {
-          let token = localStorage.getItem(btoa('currentUser'));
+          let token = localStorage.getItem(btoa('UserInfo'));
           if (token == undefined) {
             this.router.navigate(['/login']).then(() => {
               window.location.reload();
@@ -69,33 +59,5 @@ export class AppComponent {
       },
       false,
     );
-  }
-
-  logout() {
-    // this.apiService.getRevokeToken().subscribe((response: any) => {
-    //   this.toastr.show(
-    //     `<div class="toast-custom toast-success">
-    //                   <div class="info">
-    //                     <div class="icon">
-    //                       <img src="./assets/img/ic-checked-rounded.svg" alt="success" />
-    //                     </div>
-    //                     <div class="description">
-    //                       All activity has been successfully recorded
-    //                     </div>
-    //                     <div class="description">
-    //                       Your session is expired.
-    //                     </div>
-    //                   </div>
-    //                   <button class="close-btn">
-    //                     <img src="./assets/img/ic-times.svg" alt="close" />
-    //                   </button>
-    //                 </div>`,
-    //     '',
-    //     { enableHtml: true }
-    //   );
-    // });
-    // this.authService.logout();
-    // this.router.navigate(['/login']);
-    // this.modal.dismissAll();
   }
 }

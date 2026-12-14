@@ -11,6 +11,7 @@ import { SharedDataService } from '../../services/shared-data.service';
 
 import { HeaderComponent } from './header/header.component';
 import { BottomBarComponent } from './bottom-bar/bottom-bar.component';
+import { User } from '../../models/user';
 
 @Component({
   selector: 'app-home',
@@ -31,6 +32,7 @@ import { BottomBarComponent } from './bottom-bar/bottom-bar.component';
 export class HomeComponent implements OnInit, OnDestroy {
   profileUser: any;
 
+  role: string = '';
   private idleTimeout: any;
   private idleTimeLimit: any;
   private lastActivityTime = Date.now();
@@ -58,48 +60,41 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     this.startIdleCheck();
 
-    // if (localStorage.getItem(btoa('currentUser'))) {
-    //   this.ngxLoader.start();
-    //   this.apiService.getUserLogin().subscribe(
-    //     (res: any) => {
-    //       const data = res['data'];
-    //       localStorage.setItem(btoa('profileUser'), btoa(JSON.stringify(data)));
-    //       this.profileUser = data;
-    //       this.sharedData.menus.set(data?.menuCode);
-    //       this.sharedData.fullName.set(data?.fullName);
-    //       this.sharedData.roleName.set(data?.roleName);
-    //     },
-    //     (error: any) => {
-    //       this.ngxLoader.stop();
-    //       if (error.type === 'error') {
-    //         setTimeout(() => {
-    //           this.toast.error('No Network Connection to Server');
-    //         }, 100);
-    //       } else {
-    //         setTimeout(() => {
-    //           this.toast.error('Internal Server Error');
-    //         }, 100);
-    //       }
-    //     },
-    //     () => {
-    //       this.ngxLoader.stop();
-    //     },
-    //   );
-    // }
+    let parsedUser: User | null = null;
+    const encodedUser = localStorage.getItem(btoa('UserInfo'));
+    if (encodedUser) {
+      try {
+        parsedUser = JSON.parse(atob(encodedUser));
+      } catch (e) {
+        parsedUser = null;
+      }
+    }
+
+    if (parsedUser) {
+      this.role = parsedUser.role;
+    }
+    else {
+      this.router.navigate(['/login']);
+    }
+
     if (this.router.url === '/home') {
-      if (this.profileUser) {
-        this.router.navigate(['home/dashboard']);
+      if (this.role != '') {
+
+        if (this.role === 'SELLER')
+          this.router.navigate(['/home/seller/dashboard']);
+        if (this.role === 'ADMIN')
+          this.router.navigate(['/home/admin/dashboard']);
+
         this.ngxLoader.stop();
       } else {
-        // this.noRoles();
-        this.router.navigate(['home/dashboard']);
+        this.router.navigate(['/login']);
         this.ngxLoader.stop();
       }
     }
 
     const currentUser = this.authService.currentUserValue;
 
-    if (currentUser) this.setIdleTimeLimit(currentUser['expires_in']);
+    if (currentUser) this.setIdleTimeLimit(3600);
   }
 
   private setIdleTimeLimit(expires_in: any) {
@@ -125,8 +120,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     window.removeEventListener('click', this.resetIdleTimer);
     window.removeEventListener('scroll', this.resetIdleTimer);
 
-    localStorage.removeItem(btoa('currentUser'));
-    localStorage.removeItem(btoa('profileUser'));
+    localStorage.removeItem(btoa('UserInfo'));
 
     this.toast.error('Your session has been expired, please login again');
 

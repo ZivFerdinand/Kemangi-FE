@@ -62,6 +62,11 @@ export class LoginComponent implements OnInit {
   }
 
   navigateToHome() {
+
+    // this.router.navigate(['/home/seller/dashboard']);
+    // // this.router.navigate(['/home/admin/dashboard']);
+    // return;
+
     this.error = '';
 
     this.ngxLoader.start();
@@ -88,8 +93,8 @@ export class LoginComponent implements OnInit {
               );
 
               const role = response.role;
-              
-              if(role === 'SELLER')
+
+              if (role === 'SELLER')
                 this.router.navigate(['/home/seller/dashboard']);
               if (role === 'ADMIN')
                 this.router.navigate(['/home/admin/dashboard']);
