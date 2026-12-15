@@ -1,56 +1,59 @@
 <div class="table-responsive">
-  <table class="table" id="pavoTable">
-    <thead [class.squared]="squared">
-      <tr>
-        @for (col of columns; track col.key) {
-        <th [style.width]="col.width" [class.text-center]="col.align === 'center'" class="text-start">
-          <div class="d-flex align-items-center" [class.justify-content-center]="col.align === 'center'">
-            {{ col.label }}
+  <div class="table-scroll" [style.max-height]="maxHeight">
 
-            @if (col.sortable) {
-            <div class="sort-btn-group">
-              <button type="button" class="sort-btn" (click)="onSort('asc', col.key)">
-                <img src="assets/img/ic-up.svg" />
-              </button>
-              <button type="button" class="sort-btn" (click)="onSort('desc', col.key)">
-                <img src="assets/img/ic-down.svg" />
-              </button>
+    <table class="table" id="pavoTable">
+      <thead [class.squared]="squared">
+        <tr>
+          @for (col of columns; track col.key) {
+          <th [style.width]="col.width" [class.text-center]="col.align === 'center'" class="text-start">
+            <div class="d-flex align-items-center" [class.justify-content-center]="col.align === 'center'">
+              {{ col.label }}
+
+              @if (col.sortable) {
+              <div class="sort-btn-group">
+                <button type="button" class="sort-btn" (click)="onSort('asc', col.key)">
+                  <img src="assets/img/ic-up.svg" />
+                </button>
+                <button type="button" class="sort-btn" (click)="onSort('desc', col.key)">
+                  <img src="assets/img/ic-down.svg" />
+                </button>
+              </div>
+              }
             </div>
-            }
-          </div>
-        </th>
-        }
-      </tr>
-    </thead>
+          </th>
+          }
+        </tr>
+      </thead>
 
-    <tbody>
-      @if (data.length === 0 && showNoData) {
-      <tr>
-        <td [attr.colspan]="columns.length" class="text-center">
-          No data available
-        </td>
-      </tr>
-      } @else {
-      @for (row of data; track row; let i = $index) {
-      <tr [class.row-changed]="row.statusChanged === 'changed'">
-        @for (col of columns; track col.key) {
-        <td [style.width]="col.width" [class.text-center]="col.align === 'center'" class="text-start"
-          [ngClass]="getCellClass(row, col)" [ngStyle]="getCellStyle(row, col)">
-          @if (cellTemplates[col.key]) {
-          <ng-container *ngTemplateOutlet="
+      <tbody>
+        @if (data.length === 0 && showNoData) {
+        <tr>
+          <td [attr.colspan]="columns.length" class="text-center">
+            No data available
+          </td>
+        </tr>
+        } @else {
+        @for (row of data; track row; let i = $index) {
+        <tr [class.row-changed]="row.statusChanged === 'changed'">
+          @for (col of columns; track col.key) {
+          <td [style.width]="col.width" [class.text-center]="col.align === 'center'" class="text-start"
+            [ngClass]="getCellClass(row, col)" [ngStyle]="getCellStyle(row, col)">
+            @if (cellTemplates[col.key]) {
+            <ng-container *ngTemplateOutlet="
                       cellTemplates[col.key];
                       context: { $implicit: row, index: i }
                     "></ng-container>
-          } @else {
-          {{ formatCellValue(row, col) }}
+            } @else {
+            {{ formatCellValue(row, col) }}
+            }
+          </td>
           }
-        </td>
+        </tr>
         }
-      </tr>
-      }
-      }
-    </tbody>
-  </table>
+        }
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <div class="d-flex align-items-center" [class.justify-content-between]="showPageInfo"

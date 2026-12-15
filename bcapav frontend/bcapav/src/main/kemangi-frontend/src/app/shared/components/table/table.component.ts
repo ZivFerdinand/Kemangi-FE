@@ -11,9 +11,9 @@ export interface CellHighlightRule {
 export type CellHighlightConfig =
   | CellHighlightRule[]
   | ((
-      value: any,
-      row: any,
-    ) => { class?: string; style?: { [key: string]: string } } | null);
+    value: any,
+    row: any,
+  ) => { class?: string; style?: { [key: string]: string } } | null);
 export interface TableColumn {
   key: string;
   label: string;
@@ -39,6 +39,7 @@ export class TableComponent {
   @Input() cellTemplates: { [key: string]: any } = {};
   @Input() data: any[] = [];
   @Input() additionalData: any[] = [];
+  @Input() maxHeight = '400px';
 
   @Input() pageInfo: any;
   @Input() pageParams: any;
@@ -60,7 +61,7 @@ export class TableComponent {
 
   @Output() limitChange = new EventEmitter<any>();
 
-  constructor(private datePipe: DatePipe) {}
+  constructor(private datePipe: DatePipe) { }
 
   formatCellValue(row: any, col: any): string {
     try {

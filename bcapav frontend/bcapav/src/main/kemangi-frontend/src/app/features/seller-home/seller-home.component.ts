@@ -44,7 +44,7 @@ export class SellerHomeComponent implements OnInit {
     {
       key: 'action',
       label: 'Action',
-      width: '100px',
+      width: '70px',
     },
   ];
 
