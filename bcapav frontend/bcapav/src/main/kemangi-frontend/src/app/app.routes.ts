@@ -4,6 +4,7 @@ import { HomeComponent } from './core/layouts/home/home.component';
 import { AuthGuard } from './core/guard/auth.guard';
 import { AdminHomeComponent } from './features/admin-home/admin-home.component';
 import { SellerHomeComponent } from './features/seller-home/seller-home.component';
+import { AdminMenuComponent } from './features/admin-menu/admin-menu.component';
 
 export const routes: Routes = [
   {
@@ -23,12 +24,16 @@ export const routes: Routes = [
         path: 'admin',
         canActivate: [AuthGuard],
         data: {
-          menuCode: ['ADMIN']
+          menuCode: ['ADMIN'],
         },
         children: [
           {
             path: 'dashboard',
             component: AdminHomeComponent,
+          },
+          {
+            path: 'menu',
+            component: AdminMenuComponent,
           },
         ],
       },
@@ -36,7 +41,7 @@ export const routes: Routes = [
         path: 'seller',
         canActivate: [AuthGuard],
         data: {
-          menuCode: ['SELLER']
+          menuCode: ['SELLER'],
         },
         children: [
           {

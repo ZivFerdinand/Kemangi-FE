@@ -32,6 +32,9 @@ export class BottomBarComponent implements OnInit {
       if (menuName === 'Dashboard') {
         this.router.navigate(['home/admin/dashboard'])
       }
+      if (menuName === 'Menu') {
+        this.router.navigate(['home/admin/menu']);
+      }
     }
 
     if (this.role === 'SELLER') {

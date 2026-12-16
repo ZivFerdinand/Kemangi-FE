@@ -17,6 +17,6 @@ export class AdminHomeComponent implements OnInit {
   constructor(private ngxLoader: NgxUiLoaderService) {}
 
   ngOnInit(): void {
-
+    
   }
 }
