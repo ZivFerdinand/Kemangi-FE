@@ -1,12 +1,23 @@
 <div class="menu-item-body">
-  <img src="/assets/img/nasigoreng.png" alt="">
+  <img src="{{ menuImgUrl }}" alt="">
 
-  <div>
-    <div>
-      harga nama
+  <div class="menu-details">
+    <div class="left-area-details">
+      <div class="left-upper-details">
+        {{ menuName }}
+      </div>
+      <div class="left-down-details">
+        {{ menuPrice | currency:'Rp ':'symbol':'1.0-0':'id-ID' }}      
+      </div>
     </div>
-    <div>
-      pena 
+    <div class="right-area-details">
+      <button>
+        <img src="/assets/img/ic-pen.svg" alt="">
+      </button> 
+      <button>
+        
+        <img src="/assets/img/ic-trash.svg" alt="">
+      </button> 
     </div>
   </div>
 </div>

@@ -3,36 +3,33 @@ import { ApiService } from '../../../core/services/api.service';
 import { HttpClient } from '@angular/common/http';
 import { NgxUiLoaderComponent, NgxUiLoaderService } from 'ngx-ui-loader';
 import { ToastrService } from 'ngx-toastr';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-menu-item',
   standalone: true,
   templateUrl: './menu-item.html',
   styleUrls: ['./menu-item.scss'],
-  imports: [],
+  imports: [CurrencyPipe],
 })
-
 @Injectable({ providedIn: 'root' })
 export class AppMenuItem extends ApiService {
   constructor(
     httpClient: HttpClient,
     private readonly ngxLoader: NgxUiLoaderService,
-    private readonly toastr: ToastrService
+    private readonly toastr: ToastrService,
   ) {
     super(httpClient);
   }
-  
-  @Output() clearFile = new EventEmitter<string>();
-
+  @Input() menuName: string = '';
+  @Input() menuPrice: string = '22000';
+  @Input() menuImgUrl: string = '';
   @Input() originalName: string = '';
   @Input() extension: string = '';
   @Input() generatedName: string = '';
   @Input() showClearBtn: boolean = true;
   @Input() resourcePathSource: string = 'ml-threshold';
 
-  removeFile(generatedName: string) {
-    this.clearFile.emit(generatedName);
-  }
   viewFileBtn() {
     this.ngxLoader.start();
     const url = `${this.base_URL}/${this.resourcePathSource}/resource/temp/${this.generatedName}`;
@@ -65,7 +62,7 @@ export class AppMenuItem extends ApiService {
               </button>
             </div>`,
             '',
-            { enableHtml: true }
+            { enableHtml: true },
           );
         }
       },

@@ -1,5 +1,71 @@
 .menu-item-body {
-  width: 150px;
-  height: 200px;
-  background-color: green;
+  width: 200px;
+  height: 250px;
+  background-color: rgb(180,109,82,0.2);
+
+  padding: 10px;
+
+  border-radius: 5%;
+}
+
+.menu-item-body img {
+  width: 100%;
+  height: 60%;
+}
+
+.menu-details {
+  display: flex;
+  flex-direction: row;
+
+  width: 100%;
+  height: 40%;
+}
+
+.left-area-details, .right-area-details {
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.left-area-details { 
+  width: 80%;
+}
+.right-area-details {
+  width: 20%;
+}
+.left-area-details div {
+  display: block;
+  width: 100%;
+}
+
+.left-upper-details {
+  font-size: 21px;
+  line-height: 22.5px;
+}
+.left-down-details {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.right-area-details button {
+  width: 100%;
+  height: 45%;
+  border-radius: 50% !important;
+
+  border: 2px solid #B46D52;
+  background-color: transparent;
+
+  padding: 0 0 !important;
+}
+
+.right-area-details button:hover {
+  background-color: #B46D52;
+  transition: 0.5s all;
+}
+
+
+.right-area-details button img{
+  width: 25px;
+  height: 25px;
 }
