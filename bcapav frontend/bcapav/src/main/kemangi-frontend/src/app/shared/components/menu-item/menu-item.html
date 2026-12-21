@@ -1,23 +1,23 @@
 <div class="menu-item-body">
-  <img src="{{ menuImgUrl }}" alt="">
+  <img src="{{ menuImgUrl || 'assets/img/nasigoreng.png' }}" alt="">
 
   <div class="menu-details">
     <div class="left-area-details">
       <div class="left-upper-details">
-        {{ menuName }}
+        {{ menuName || 'hihi'}}
       </div>
       <div class="left-down-details">
-        {{ menuPrice | currency:'Rp ':'symbol':'1.0-0':'id-ID' }}      
+        {{ menuPrice | currency:'Rp ':'symbol':'1.0-0':'id-ID' }}
       </div>
     </div>
     <div class="right-area-details">
       <button>
         <img src="/assets/img/ic-pen.svg" alt="">
-      </button> 
+      </button>
       <button>
-        
+
         <img src="/assets/img/ic-trash.svg" alt="">
-      </button> 
+      </button>
     </div>
   </div>
 </div>

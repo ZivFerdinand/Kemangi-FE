@@ -31,11 +31,5 @@ export class LoginService {
         accessToken: string;
         tokenType: string;
       }>(`${this.base_URL}/api/auth/login`, payload)
-    //   .pipe(
-    //     map((res) => {
-    //       localStorage.setItem('currentUser', JSON.stringify(res));
-    //       return res;
-    //     }),
-    //   );
   }
 }
